@@ -42,21 +42,24 @@ export function AuthProvider({ children }: PropsWithChildren) {
     storage.clearAuth();
   }, []);
 
-  const loadMe = useCallback(async (providedToken?: string) => {
-    const tokenToUse = providedToken ?? storage.getToken();
+  const loadMe = useCallback(
+    async (providedToken?: string) => {
+      const tokenToUse = providedToken ?? storage.getToken();
 
-    if (!tokenToUse) {
-      throw new Error("No token");
-    }
+      if (!tokenToUse) {
+        throw new Error("No token");
+      }
 
-    const response = await apiClient.get<User>("/me", {
-      headers: {
-        Authorization: `Bearer ${tokenToUse}`,
-      },
-    });
+      const response = await apiClient.get<User>("/me", {
+        headers: {
+          Authorization: `Bearer ${tokenToUse}`,
+        },
+      });
 
-    applyAuth(tokenToUse, response.data);
-  }, [applyAuth]);
+      applyAuth(tokenToUse, response.data);
+    },
+    [applyAuth],
+  );
 
   useEffect(() => {
     let mounted = true;
@@ -105,10 +108,7 @@ export function AuthProvider({ children }: PropsWithChildren) {
   const signup = useCallback(
     async (payload: SignupPayload) => {
       await apiClient.post("/auth/signup", payload);
-      await login({
-        email: payload.email,
-        password: payload.password,
-      });
+      await login({ email: payload.email, password: payload.password });
     },
     [login],
   );
