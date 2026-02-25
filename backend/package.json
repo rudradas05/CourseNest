@@ -4,7 +4,7 @@
   "type": "module",
   "private": true,
   "scripts": {
-    "dev": "nodemon --watch . --ext ts --exec bun index.ts",
+    "server": "nodemon --watch . --ext ts --exec bun index.ts",
     "start": "bun index.ts"
   },
   
